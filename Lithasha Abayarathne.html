@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lithasha Abayarathne</title>
+<meta name="description" content="Lithasha Abayarathne, Computer Engineering undergraduate at the University of Sri Jayewardenepura. Projects in high performance computing, IoT, AR, embedded systems and AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&icon_names=arrow_outward,check,content_copy&display=block" rel="stylesheet">
+<style>
+/* Layout idea: asymmetric split hero with a live message-passing graph,
+   one full-width research feature, a 4-cell bento of projects, grouped skills,
+   a dated timeline, then a large contact block. One accent (cobalt). */
+:root {
+  --bg: #fbfbfd;
+  --bg-alt: #f5f5f7;
+  --surface: #ffffff;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #d2d2d7;
+  --accent: #0066cc;
+  --on-accent: #ffffff;
+  /* System font first (SF Pro on Apple devices, with optical sizing), Geist elsewhere */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Geist", system-ui, "Segoe UI", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Geist", system-ui, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Geist Mono", Menlo, monospace;
+  /* Shape rule: controls and chips are full pills, surfaces are 22px */
+  --r-surface: 22px;
+  --r-pill: 999px;
+  /* Close to a critically damped spring (no overshoot) */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.04), 0 18px 40px rgba(0, 0, 0, 0.08);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.53;
+  letter-spacing: -0.012em;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+img, canvas { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: -0.022em; font-optical-sizing: auto; }
+p { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.mono { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.01em; }
+.muted { color: var(--muted); }
+.icon {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal; font-style: normal; font-size: 18px; line-height: 1;
+  display: inline-block; text-transform: none; letter-spacing: normal; white-space: nowrap;
+  font-feature-settings: "liga"; -webkit-font-feature-settings: "liga";
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(251, 251, 253, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.nav .wrap { height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { font-weight: 600; font-size: 15px; text-decoration: none; letter-spacing: -0.01em; }
+.nav-links { display: flex; align-items: center; gap: 28px; font-size: 13px; letter-spacing: -0.005em; }
+.nav-links a:not(.btn) { text-decoration: none; color: var(--ink); opacity: .8; transition: color .2s var(--ease); }
+.nav-links a:not(.btn):hover { opacity: 1; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  height: 44px; padding: 0 20px; border-radius: var(--r-pill);
+  font: 400 17px/1 var(--font-body); letter-spacing: -0.015em; text-decoration: none; cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform .35s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease);
+}
+.btn:active { transform: scale(0.97); transition: transform 100ms ease-out; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: #0077ed; }
+.btn-ghost { border-color: var(--accent); color: var(--accent); background: transparent; }
+.btn-ghost:hover { background: rgba(0, 102, 204, 0.06); }
+.nav .btn { height: 30px; padding: 0 14px; font-size: 13px; letter-spacing: 0; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 88px 0 104px; background: var(--bg); }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(44px, 6.4vw, 80px); line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; }
+.hero .lede { margin-top: 24px; font-size: 21px; line-height: 1.43; letter-spacing: -0.016em; color: var(--muted); max-width: 32ch; }
+.hero .lede strong { color: var(--ink); font-weight: 500; }
+.hero .ctas { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
+.graph-frame {
+  position: relative; aspect-ratio: 5 / 4; border-radius: var(--r-surface);
+  background: var(--surface); box-shadow: var(--shadow-lg); overflow: hidden;
+}
+.graph-frame canvas { width: 100%; height: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .9s var(--ease) both; }
+  .rise.d1 { animation-delay: .08s; }
+  .rise.d2 { animation-delay: .16s; }
+  .rise.d3 { animation-delay: .24s; }
+  @keyframes rise { from { opacity: .001; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: fade .3s ease both; }
+  @keyframes fade { from { opacity: .001; } to { opacity: 1; } }
+}
+
+/* ---------- Sections ---------- */
+section { padding: 104px 0; }
+section.alt { background: var(--bg-alt); }
+.section-head { max-width: 760px; }
+.section-head h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; }
+.section-head p { margin-top: 14px; color: var(--muted); font-size: 19px; line-height: 1.47; max-width: 60ch; }
+.label { display: inline-block; margin-bottom: 14px; color: var(--accent); font: 600 17px/1 var(--font-body); letter-spacing: -0.01em; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.chips li {
+  font: 400 13px/1 var(--font-body); letter-spacing: 0; padding: 8px 13px; border-radius: var(--r-pill);
+  background: var(--bg-alt); color: var(--ink);
+}
+
+/* Research feature */
+.research { background: var(--surface); }
+.stats { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 0; border-top: 1px solid var(--line); }
+.stat { padding: 28px 28px 0 0; }
+.stat + .stat { padding-left: 28px; border-left: 1px solid var(--line); }
+.stat .num { font: 700 clamp(48px, 6vw, 72px)/1 var(--font-display); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.stat p { margin-top: 12px; color: var(--muted); max-width: 30ch; }
+.research-body { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.research-body p { max-width: 58ch; }
+.research-body .chips { margin-top: 20px; }
+
+/* Projects bento */
+.bento { margin-top: 48px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.cell {
+  position: relative; border-radius: var(--r-surface);
+  background: var(--surface); box-shadow: var(--shadow-sm); padding: 32px; display: flex; flex-direction: column; gap: 16px;
+  min-height: 300px; overflow: hidden;
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+.cell:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.cell.span-4 { grid-column: span 4; }
+.cell.span-2 { grid-column: span 2; }
+.cell .meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); }
+.cell h3 { font-size: 28px; line-height: 1.14; font-weight: 700; letter-spacing: -0.025em; }
+.cell p { color: var(--muted); max-width: 52ch; }
+.cell .chips { margin-top: auto; }
+.cell .big { font: 700 clamp(64px, 8vw, 104px)/0.95 var(--font-display); letter-spacing: -0.045em; color: var(--accent); }
+.cell .big-row { display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.cell .big-row p { max-width: 24ch; padding-bottom: 6px; }
+.cell.tint { background: linear-gradient(160deg, #eef5ff 0%, #ffffff 70%); }
+.cell.tint .chips li { background: rgba(0, 102, 204, 0.08); }
+.cell.grid-bg {
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+}
+.cell.dots {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+}
+.cell.dots > *, .cell.grid-bg > * { position: relative; }
+
+/* Skills */
+.skill-group .chips li { background: var(--surface); box-shadow: var(--shadow-sm); }
+.skills-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 56px; }
+.skill-group h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 14px; }
+
+/* Timeline */
+.timeline { margin-top: 48px; list-style: none; padding: 0; display: grid; gap: 0; }
+.timeline li { display: grid; grid-template-columns: 180px 1fr; gap: 32px; padding: 28px 0; border-top: 1px solid var(--line); }
+.timeline li:last-child { border-bottom: 1px solid var(--line); }
+.timeline .when { color: var(--muted); padding-top: 4px; font-variant-numeric: tabular-nums; }
+.timeline h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
+.timeline .role { color: var(--muted); margin-top: 2px; }
+.timeline p.detail { margin-top: 10px; max-width: 64ch; }
+.gpa { display: inline-flex; gap: 6px; align-items: baseline; margin-top: 12px; }
+.gpa strong { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+/* Certifications + leadership */
+.two-col { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.two-col h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 8px; }
+.plain-list { list-style: none; padding: 0; margin: 0; }
+.plain-list li { padding: 14px 0; display: flex; justify-content: space-between; gap: 20px; }
+.plain-list li + li { border-top: 1px solid var(--line); }
+.plain-list .what { font-weight: 500; }
+.plain-list .who { color: var(--muted); font-size: 15px; }
+.plain-list .date { color: var(--muted); white-space: nowrap; padding-top: 3px; }
+
+/* Contact */
+.contact { padding-bottom: 88px; background: var(--bg-alt); }
+.contact-card {
+  border-radius: var(--r-surface); background: var(--surface); box-shadow: var(--shadow-lg);
+  padding: clamp(28px, 5vw, 64px); display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: end;
+}
+.contact h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.07; font-weight: 700; letter-spacing: -0.035em; }
+.contact .lede { margin-top: 16px; color: var(--muted); font-size: 17px; max-width: 46ch; }
+.email-row { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.email { font: 500 clamp(20px, 2.4vw, 28px)/1.2 var(--font-display); letter-spacing: -0.02em; text-decoration-color: color-mix(in oklab, var(--accent) 60%, transparent); text-underline-offset: 6px; word-break: break-all; }
+.copy-btn { height: 34px; padding: 0 14px; font-size: 14px; letter-spacing: 0; }
+.copy-btn[data-state="done"] { background: var(--accent); color: var(--on-accent); }
+.links { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.links li + li { border-top: 1px solid var(--line); }
+.links a, .links div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; text-decoration: none; }
+.links a:hover .k { color: var(--accent); }
+.links .k { font-weight: 500; transition: color .2s var(--ease); }
+.links .v { color: var(--muted); font-size: 15px; display: inline-flex; align-items: center; gap: 6px; }
+
+footer { padding: 28px 0 44px; color: var(--muted); font-size: 12px; letter-spacing: 0; background: var(--bg-alt); border-top: 1px solid rgba(0, 0, 0, 0.06); }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+  .hero { padding: 48px 0 64px; }
+  .research-body { grid-template-columns: 1fr; gap: 24px; }
+  .contact-card { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .wrap { padding: 0 18px; }
+  section { padding: 64px 0; }
+  .nav-links a:not(.btn) { display: none; }
+  .stats { grid-template-columns: 1fr; }
+  .stat, .stat + .stat { padding: 24px 0; border-left: 0; }
+  .stat + .stat { border-top: 1px solid var(--line); }
+  .bento { grid-template-columns: 1fr; }
+  .cell.span-4, .cell.span-2 { grid-column: auto; }
+  .cell { min-height: 0; }
+  .skills-grid, .two-col { grid-template-columns: 1fr; gap: 32px; }
+  .timeline li { grid-template-columns: 1fr; gap: 6px; }
+  .plain-list li { flex-direction: column; gap: 2px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .nav { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --muted: #3d3d42; --line: #86868b; }
+  .nav { background: var(--bg); border-bottom-color: var(--line); }
+  .cell, .graph-frame, .contact-card { box-shadow: none; outline: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .cell { transition: none; }
+  .cell:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Lithasha Abayarathne</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a class="btn btn-primary" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-title" class="rise">Lithasha Abayarathne</h1>
+        <p class="lede rise d1"><strong>Computer Engineering undergraduate</strong> with a background in High Performance Computing, interested in software development and embedded systems, and seeking a <strong>Software Engineering internship</strong>.</p>
+        <div class="ctas rise d2">
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="graph-frame rise d3">
+        <canvas id="graph" role="img" aria-label="Animated graph of connected nodes passing messages along their edges, a nod to graph neural network inference."></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research feature -->
+  <section class="research" id="projects" aria-labelledby="gnn-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Ongoing project</span>
+        <h2 id="gnn-title">Pipelined CPU-GPU execution of graph neural network inference on shared edge devices</h2>
+        <p>Overlapping sparse and dense computation across graph partitions on the shared-memory NVIDIA Jetson Nano.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="num">128</div>
+          <p>CUDA cores on the Jetson Nano's Maxwell GPU, programmed with CUDA.</p>
+        </div>
+        <div class="stat">
+          <div class="num">4</div>
+          <p>ARM Cortex-A57 CPU cores, parallelised with OpenMP.</p>
+        </div>
+        <div class="stat">
+          <div class="num">3</div>
+          <p>Metrics measured against sequential baselines: speed-up, latency and energy per inference.</p>
+        </div>
+      </div>
+
+      <div class="research-body">
+        <p>Graph neural network inference mixes sparse work (gathering messages from neighbours) with dense work (matrix transforms). The scheme pipelines graph partitions so both run at the same time across the CPU and GPU, instead of one after the other.</p>
+        <div>
+          <p class="muted">Tech stack</p>
+          <ul class="chips" aria-label="Tech stack">
+            <li>C++</li><li>CUDA</li><li>OpenMP</li><li>PyTorch</li><li>NVIDIA Jetson Nano</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Other projects -->
+  <section class="alt" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projects-title">Other projects</h2>
+        <p>IoT, augmented reality, multi-agent AI, voice-first FinTech and natural language processing.</p>
+      </div>
+
+      <div class="bento">
+        <article class="cell span-4 tint">
+          <div class="meta mono"><span>IoT</span><span>2026</span></div>
+          <h3>AquaSense</h3>
+          <div class="big-row">
+            <div class="big">4</div>
+            <p class="muted">water-quality parameters read in real time: pH, turbidity, TDS and temperature.</p>
+          </div>
+          <p>An ESP32 telemetry node in Embedded C streams readings to Firebase. A Flutter app shows the live values and keeps a history log.</p>
+          <ul class="chips" aria-label="Tech stack"><li>Embedded C</li><li>ESP32</li><li>Flutter</li><li>Firebase</li></ul>
+        </article>
+
+        <article class="cell span-2 grid-bg">
+          <div class="meta mono"><span>AR</span><span>2025 - 2026</span></div>
+          <h3>NaviX</h3>
+          <div class="big">A*</div>
+          <p>Android AR app for multi-floor indoor navigation. A* finds the route; ARCore draws it over the camera view.</p>
+          <ul class="chips" aria-label="Tech stack"><li>Kotlin</li><li>ARCore</li><li>Firebase</li></ul>
+        </article>
+
+        <article class="cell span-2 dots">
+          <div class="meta mono"><span>AI</span><span>2026</span></div>
+          <h3>RaawaAI</h3>
+          <p>A web platform where multiple AI agents simulate how the public responds to institutional changes. Semantic parsing and NLP turn the results into localized risk matrices and backlash trends.</p>
+          <ul class="chips" aria-label="Tech stack"><li>FastAPI</li><li>React</li><li>Vite</li><li>Node.js</li></ul>
+        </article>
+
+        <article class="cell span-4">
+          <div class="meta mono"><span>NLP</span><span>Java</span></div>
+          <h3>Supermarket Assistant Chatbot</h3>
+          <div class="big-row">
+            <div class="big">2</div>
+            <p class="muted">step NLP pipeline: tokenization, then part-of-speech tagging.</p>
+          </div>
+          <p>Customers ask for a product in plain language and the chatbot returns its shelf location from a MySQL database.</p>
+          <ul class="chips" aria-label="Tech stack"><li>Java</li><li>MySQL</li></ul>
+        </article>
+
+        <article class="cell span-4 tint">
+          <div class="meta mono"><span>FinTech</span><span>2026 - Present</span></div>
+          <h3>VocalLedger</h3>
+          <div class="big-row">
+            <div class="big">AI</div>
+            <p class="muted">Voice-first bookkeeping and debt recovery for micro-entrepreneurs.</p>
+          </div>
+          <p>Converts spoken or typed phrases into validated structured ledger entries using a pretrained LLM. Includes an AI confirmation card, debt recovery queue, cash dashboard and automated SMS payment reminders.</p>
+          <ul class="chips" aria-label="Tech stack"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>LLM API</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="skills-title">Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Programming</h3>
+          <ul class="chips"><li>C++</li><li>C</li><li>Java</li><li>Python</li><li>Kotlin</li><li>JavaScript</li><li>SQL</li><li>MATLAB</li><li>HTML/CSS</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Frameworks and platforms</h3>
+          <ul class="chips"><li>Flutter</li><li>React</li><li>FastAPI</li><li>Node.js</li><li>Firebase</li><li>ARCore</li><li>Java Swing</li><li>MySQL</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Parallel and embedded</h3>
+          <ul class="chips"><li>CUDA</li><li>OpenMP</li><li>PyTorch</li><li>ESP32</li><li>Arduino</li><li>NVIDIA Jetson Nano</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Tools</h3>
+          <ul class="chips"><li>Git</li><li>VS Code</li><li>NetBeans</li><li>Figma</li><li>AutoCAD</li><li>Cisco Packet Tracer</li><li>WEKA</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Areas of interest</h3>
+          <ul class="chips"><li>Software Engineering</li><li>Embedded Systems</li><li>Image Processing</li><li>Augmented Reality</li><li>High Performance Computing</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & experience -->
+  <section class="alt" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="exp-title">Education and experience</h2>
+      </div>
+      <ol class="timeline" reversed>
+        <li>
+          <div class="when mono">Jul 2026</div>
+          <div>
+            <h3>InspiHER{Tech} V4.0</h3>
+            <p class="role">Finalist</p>
+            <p class="detail">Advanced to the finals as a top performer across 2 rounds: MLArena (machine learning) and QuantumQuest (quantum computing).</p>
+          </div>
+        </li>
+        <li>
+          <div class="when mono">Expected 2028</div>
+          <div>
+            <h3>University of Sri Jayewardenepura</h3>
+            <p class="role">BSc (Hons) in Engineering, Computer Engineering. Minor in High Performance Computing.</p>
+            <div class="gpa"><strong>3.63</strong><span class="muted">/ 4.00 current GPA</span></div>
+          </div>
+        </li>
+        <li>
+          <div class="when mono">Oct 2023 - Feb 2024</div>
+          <div>
+            <h3>People's Bank, Kurunegala</h3>
+            <p class="role">Inquiry Desk Officer and Cash Register Operator, 5-month internship</p>
+            <p class="detail">Handled cash and ledger operations under banking compliance procedures and resolved inquiries from consumer banking clients.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when mono">2022/23</div>
+          <div>
+            <h3>G.C.E. Advanced Level, Physical Science Stream</h3>
+            <p class="role">Combined Mathematics (A), Chemistry (A), Physics (B)</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Certifications & leadership -->
+  <section aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="more-title">Certifications and leadership</h2>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3>Certifications</h3>
+          <ul class="plain-list">
+            <li><div><div class="what">Learning Docker</div><div class="who">LinkedIn Learning</div></div><span class="date mono">Dec 2026</span></li>
+            <li><div><div class="what">AWS Academy Graduate, Cloud Foundations</div><div class="who">Amazon Web Services</div></div><span class="date mono">Jul 2026</span></li>
+            <li><div><div class="what">Foundations of User Experience (UX) Design</div><div class="who">Google</div></div><span class="date mono">Apr 2026</span></li>
+            <li><div><div class="what">Start the UX Design Process: Empathize, Define, and Ideate</div><div class="who">Google</div></div><span class="date mono">Apr 2026</span></li>
+            <li><div><div class="what">Build Wireframes and Low-Fidelity Prototypes</div><div class="who">Google</div></div><span class="date mono">Apr 2026</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Leadership and volunteering</h3>
+          <ul class="plain-list">
+            <li><div><div class="what">Marketing-in-Charge, Executive Committee</div><div class="who">NEXUS Club, USJ</div></div><span class="date mono">2026</span></li>
+            <li><div><div class="what">Public Relations Team Leader</div><div class="who">Rotaract Club of USJ. Venture Voice 2.0 and Health a Plenty 4.0</div></div><span class="date mono">2025 - 2026</span></li>
+            <li><div><div class="what">Marketing Team Member</div><div class="who">Career Guidance Society (FOE), IET On Campus, IEEE WIE and IEEE Student Branch, USJ</div></div><span class="date mono">2025 - 2026</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <h2 id="contact-title">Contact</h2>
+          <p class="lede">Open to Software Engineering internships. Email is the quickest way to reach me.</p>
+          <div class="email-row">
+            <a class="email" href="mailto:lithashas@gmail.com">lithashas@gmail.com</a>
+            <button class="btn btn-ghost copy-btn" id="copy-email" type="button" aria-live="polite">
+              <span class="icon" aria-hidden="true">content_copy</span><span class="txt">Copy email</span>
+            </button>
+          </div>
+        </div>
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/in/lithasha-abayarathne-29b100301" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">lithasha-abayarathne-29b100301 <span class="icon" aria-hidden="true">arrow_outward</span></span></a></li>
+          <li><a href="https://github.com/Lithashas" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">Lithashas <span class="icon" aria-hidden="true">arrow_outward</span></span></a></li>
+          <li><div><span class="k">Phone</span><span class="v">+94 70 669 6967</span></div></li>
+          <li><div><span class="k">Based in</span><span class="v">Colombo, Sri Lanka</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> Lithasha Abayarathne</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* Copy email */
+  const copyBtn = document.getElementById("copy-email");
+  copyBtn.addEventListener("click", async () => {
+    const txt = copyBtn.querySelector(".txt");
+    const icon = copyBtn.querySelector(".icon");
+    try {
+      await navigator.clipboard.writeText("lithashas@gmail.com");
+      copyBtn.dataset.state = "done"; txt.textContent = "Copied"; icon.textContent = "check";
+    } catch (e) {
+      txt.textContent = "Select the address to copy";
+    }
+    setTimeout(() => { copyBtn.dataset.state = ""; txt.textContent = "Copy email"; icon.textContent = "content_copy"; }, 2200);
+  });
+
+  /* Hero graph: nodes in two partitions, pulses travel along edges (message passing). */
+  const canvas = document.getElementById("graph");
+  const ctx = canvas.getContext("2d");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let W = 0, H = 0, dpr = 1, nodes = [], edges = [], pulses = [], colors = {}, running = false, raf = 0, frame = 0;
+
+  function readColors() {
+    const s = getComputedStyle(document.documentElement);
+    colors = {
+      accent: s.getPropertyValue("--accent").trim(),
+      ink: s.getPropertyValue("--ink").trim(),
+      muted: s.getPropertyValue("--muted").trim(),
+      line: s.getPropertyValue("--line").trim()
+    };
+  }
+
+  // Deterministic random so the graph looks the same on every load.
+  let seed = 7;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  function build() {
+    seed = 7; nodes = []; edges = []; pulses = [];
+    const count = W < 420 ? 26 : 38;
+    for (let i = 0; i < count; i++) {
+      const part = i < count / 2 ? 0 : 1;
+      const cx = part === 0 ? 0.3 : 0.7;
+      const x = (cx + (rand() - 0.5) * 0.42) * W;
+      const y = (0.5 + (rand() - 0.5) * 0.78) * H;
+      nodes.push({ x, y, hx: x, hy: y, part, ph: rand() * Math.PI * 2, r: 2.6 + rand() * 2.4 });
+    }
+    // Connect each node to its 2 nearest neighbours, plus a few cross-partition edges.
+    nodes.forEach((a, i) => {
+      const near = nodes.map((b, j) => ({ j, d: (a.hx - b.hx) ** 2 + (a.hy - b.hy) ** 2 }))
+        .filter(o => o.j !== i).sort((p, q) => p.d - q.d).slice(0, 2);
+      near.forEach(o => {
+        if (!edges.some(e => (e.a === i && e.b === o.j) || (e.a === o.j && e.b === i))) edges.push({ a: i, b: o.j });
+      });
+    });
+    for (let k = 0; k < 4; k++) {
+      const a = Math.floor(rand() * count / 2), b = Math.floor(count / 2 + rand() * count / 2);
+      edges.push({ a, b, cross: true });
+    }
+  }
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = rect.width; H = rect.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    build(); readColors(); draw(0);
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    const moving = !reduce.matches;
+    nodes.forEach(n => {
+      n.x = n.hx + (moving ? Math.sin(t * 0.0006 + n.ph) * 6 : 0);
+      n.y = n.hy + (moving ? Math.cos(t * 0.0005 + n.ph) * 6 : 0);
+    });
+    // Partition hulls (soft ellipses)
+    [0.3, 0.7].forEach((cx, i) => {
+      ctx.beginPath();
+      ctx.ellipse(cx * W, H * 0.5, W * 0.23, H * 0.44, 0, 0, Math.PI * 2);
+      ctx.fillStyle = colors.accent; ctx.globalAlpha = i === 0 ? 0.05 : 0.09; ctx.fill();
+      ctx.globalAlpha = 1;
+    });
+    // Edges
+    edges.forEach(e => {
+      const a = nodes[e.a], b = nodes[e.b];
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = e.cross ? colors.accent : colors.muted;
+      ctx.globalAlpha = e.cross ? 0.45 : 0.32; ctx.lineWidth = 1;
+      if (e.cross) ctx.setLineDash([3, 4]);
+      ctx.stroke(); ctx.setLineDash([]);
+    });
+    ctx.globalAlpha = 1;
+    // Pulses
+    pulses.forEach(p => {
+      const e = edges[p.e], a = nodes[p.rev ? e.b : e.a], b = nodes[p.rev ? e.a : e.b];
+      const x = a.x + (b.x - a.x) * p.t, y = a.y + (b.y - a.y) * p.t;
+      ctx.beginPath(); ctx.arc(x, y, 2.6, 0, Math.PI * 2);
+      ctx.fillStyle = colors.accent; ctx.fill();
+    });
+    // Nodes
+    nodes.forEach(n => {
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = n.part === 0 ? colors.ink : colors.accent; ctx.fill();
+    });
+  }
+
+  function step(t) {
+    frame++;
+    if (pulses.length < 14 && Math.random() < 0.12) pulses.push({ e: Math.floor(Math.random() * edges.length), t: 0, rev: Math.random() < 0.5, v: 0.008 + Math.random() * 0.01 });
+    pulses.forEach(p => p.t += p.v);
+    pulses = pulses.filter(p => p.t < 1);
+    draw(t);
+    raf = requestAnimationFrame(step);
+  }
+  function start() { if (!running && !reduce.matches) { running = true; raf = requestAnimationFrame(step); } }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+
+  new ResizeObserver(resize).observe(canvas);
+  new IntersectionObserver(([e]) => e.isIntersecting ? start() : stop()).observe(canvas);
+  reduce.addEventListener("change", () => { stop(); readColors(); draw(0); start(); });
+})();
+</script>
+</body>
+</html>
